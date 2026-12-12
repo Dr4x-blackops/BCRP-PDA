@@ -1,3 +1,44 @@
+const API_URL = "http://localhost:3000";
+
+async function comprobarSesion() {
+    const tablet = document.querySelector(".tablet");
+
+    tablet.style.display = "none";
+
+    try {
+        const respuesta = await fetch(`${API_URL}/me`, {
+            credentials: "include"
+        });
+
+        if (!respuesta.ok) {
+            login.style.display = "flex";
+            return;
+        }
+
+        const usuario = await respuesta.json();
+
+        login.style.display = "none";
+        tablet.style.display = "flex";
+
+        const perfil = document.querySelector(".profile");
+
+        perfil.innerHTML = `
+            <div class="avatar">
+                ${usuario.username.charAt(0).toUpperCase()}
+            </div>
+            <div>
+                <strong>${usuario.username}</strong>
+                <small>Usuario de Discord</small>
+            </div>
+        `;
+
+    } catch (error) {
+        login.style.display = "flex";
+        console.error("Error comprobando sesión:", error);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", comprobarSesion);
 
 const ciudadanos = [
   { nombre: "Carlos García", dni: "12345678A", estado: "Registrado" },
@@ -321,3 +362,54 @@ document.querySelectorAll(".nav").forEach(b => {
 });
 
 mostrar("inicio");
+// SISTEMA DE INICIO DE SESIÓN BCRP
+
+const loginScreen = document.getElementById("login-screen");
+const dashboard = document.getElementById("dashboard");
+const loginButton = document.getElementById("discord-login");
+
+
+async function comprobarSesion() {
+    try {
+        const respuesta = await fetch(`${API_URL}/me`, {
+            credentials: "include"
+        });
+
+        if (!respuesta.ok) {
+            throw new Error("No hay sesión");
+        }
+
+        const usuario = await respuesta.json();
+
+        loginScreen.style.display = "none";
+        dashboard.style.display = "flex";
+
+        const perfil = document.querySelector(".profile");
+
+        perfil.innerHTML = `
+            <div class="avatar">
+                ${usuario.username.charAt(0).toUpperCase()}
+            </div>
+            <div>
+                <strong>${usuario.username}</strong>
+                <small>Usuario de Discord</small>
+                <button id="cerrar-sesion">Cerrar sesión</button>
+            </div>
+        `;
+
+        document.getElementById("cerrar-sesion")
+            .addEventListener("click", () => {
+                window.location.href = `${API_URL}/logout`;
+            });
+
+    } catch (error) {
+        dashboard.style.display = "none";
+        loginScreen.style.display = "flex";
+    }
+}
+
+loginButton.addEventListener("click", () => {
+    window.location.href = `${API_URL}/auth/discord`;
+});
+
+comprobarSesion();

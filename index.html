@@ -8,7 +8,21 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="tablet">
+  <div id="login-screen">
+  <div class="login-card">
+    <div class="logo">BC</div>
+    <h1>BCRP PDA</h1>
+    <p>Barcelona City RP</p>
+
+    <a href="http://localhost:3000/auth/discord"
+   class="discord-button">
+   INICIAR SESIÓN CON DISCORD
+</a>
+
+    <small>Acceso exclusivo para miembros autorizados.</small>
+  </div>
+</div>
+  <div class="tablet" id="dashboard" style="display:none;">
     <aside class="sidebar">
       <div class="brand">
         <div class="logo">BC</div>
@@ -54,7 +68,7 @@
       <section id="page-content"></section>
 
       <footer>
-        BCRP PDA · Barcelona City <RP></RP>
+        BCRP PDA · Barcelona City RP 
         <span>VERSIÓN 1.0</span>
       </footer>
     </main>
@@ -62,4 +76,15 @@
 
   <script src="app.js"></script>
 </body>
+<div id="login-screen" style="display:none;">
+  <div class="login-box">
+    <div class="logo">BC</div>
+    <h1>BCRP PDA</h1>
+    <p>Barcelona City RP</p>
+
+    <button id="discord-login">
+      Iniciar sesión con Discord
+    </button>
+  </div>
+</div>
 </html>

@@ -325,3 +325,43 @@ button:focus-visible {
   font-size: 13px;
   line-height: 1.5;
 }
+#login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #071426;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  background: #10243d;
+  padding: 40px;
+  border-radius: 18px;
+  text-align: center;
+  color: white;
+  width: 340px;
+  max-width: 90%;
+}
+
+.login-card .logo {
+  font-size: 35px;
+  font-weight: bold;
+  color: #60a5fa;
+}
+
+.discord-button {
+  display: block;
+  background: #5865F2;
+  color: white;
+  padding: 15px;
+  border-radius: 9px;
+  margin: 25px 0;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.login-card small {
+  color: #aabbd0;
+}
